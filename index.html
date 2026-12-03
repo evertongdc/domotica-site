@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Domótica Automação — Sua casa, no seu comando</title>
+<meta name="description" content="Automação residencial sob medida: iluminação, climatização, som, segurança e monitoramento integrados num só comando.">
+<style>
+:root{
+  --bg:#0a0a0c; --bg2:#111114; --card:#17171b; --line:rgba(255,255,255,.08);
+  --tx:#f3f1ec; --tx2:#a9a7a2; --or:#fe792c; --or2:#ffb27a;
+  --ff:'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--ff);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{background:none;border:none;color:inherit;font:inherit;-webkit-appearance:none;appearance:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{position:relative}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 24px;transition:background .3s,padding .3s,backdrop-filter .3s;
+}
+header.scrolled{background:rgba(10,10,12,.82);backdrop-filter:blur(14px);padding:12px 24px;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.logo b{color:var(--or)}
+nav.desktop{display:flex;align-items:center;gap:36px}
+nav.desktop .links{display:flex;gap:32px;font-size:14px;letter-spacing:.3px;text-transform:uppercase}
+nav.desktop .links a{opacity:.85;position:relative;padding:4px 0}
+nav.desktop .links a:hover{opacity:1}
+nav.desktop .links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--or);transition:width .25s}
+nav.desktop .links a:hover::after{width:100%}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;border:1px solid transparent;transition:transform .2s,background .2s,color .2s}
+.btn.pri{background:var(--or);color:#120900;padding:13px 26px}
+.btn.pri:hover{background:var(--or2);transform:translateY(-1px)}
+.btn.out{border-color:rgba(255,255,255,.3);color:var(--tx);padding:12px 24px}
+.btn.out:hover{border-color:var(--or);color:var(--or)}
+
+.contato-fixo{display:none}
+@media(max-width:860px){
+  nav.desktop{display:none}
+  .contato-fixo{display:inline-flex}
+}
+
+/* mobile top bar */
+.mbar{display:none}
+@media(max-width:860px){
+  header{padding:14px 18px}
+  .mbar{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .mbar .ico{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:var(--tx);cursor:pointer}
+  .mbar .ico svg{width:22px;height:22px}
+  .logo{position:absolute;left:50%;transform:translateX(-50%);font-size:17px}
+  .mbar-side{display:flex;width:40px}
+}
+
+/* mobile fullscreen menu */
+.mmenu{position:fixed;inset:0;background:var(--bg);z-index:101;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:40px;transform:translateY(-100%);transition:transform .35s cubic-bezier(.65,0,.35,1);}
+.mmenu.open{transform:translateY(0)}
+.mmenu a{font-size:34px;font-weight:700}
+.mmenu .close{position:absolute;top:18px;right:18px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--tx);cursor:pointer}
+.mmenu .foot{position:absolute;bottom:40px;left:40px;right:40px;font-size:13px;color:var(--tx2)}
+
+/* mobile search overlay */
+.msearch{position:fixed;inset:0;background:rgba(10,10,12,.97);z-index:101;display:flex;align-items:flex-start;justify-content:center;padding-top:110px;transform:translateY(-100%);transition:transform .3s;}
+.msearch.open{transform:translateY(0)}
+.msearch input{width:86%;background:none;border:none;border-bottom:1px solid var(--line);color:var(--tx);font-size:22px;padding:12px 0;outline:none}
+.msearch .close{position:absolute;top:18px;right:18px;width:40px;height:40px;color:var(--tx);cursor:pointer}
+
+/* floating contact button (always visible, desktop too) */
+.fab-contato{position:fixed;right:20px;bottom:20px;z-index:98;box-shadow:0 10px 30px rgba(254,121,44,.35)}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:140px 24px 80px;background:
+  radial-gradient(circle at 80% 20%, rgba(254,121,44,.14), transparent 55%),
+  linear-gradient(180deg,#0a0a0c,#0e0e11 60%,#0a0a0c);}
+.hero .tag{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--or);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,7vw,92px);line-height:1.02;font-weight:700;max-width:960px;letter-spacing:-1px}
+.hero p{margin-top:22px;font-size:clamp(16px,2vw,19px);color:var(--tx2);max-width:560px;line-height:1.5}
+.hero .cta{margin-top:40px;display:flex;gap:16px;flex-wrap:wrap}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marquee .track{display:flex;gap:40px;white-space:nowrap;animation:mq 28s linear infinite;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--tx2)}
+.marquee .track span{color:var(--or);margin:0 12px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== SECTION HEADS ===== */
+.shead{padding:120px 24px 40px;text-align:left}
+.shead .k{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--or)}
+.shead h2{font-size:clamp(30px,5vw,54px);font-weight:700;margin-top:14px;max-width:760px;letter-spacing:-.5px}
+.shead p{margin-top:16px;color:var(--tx2);max-width:560px;font-size:16px;line-height:1.6}
+
+/* ===== SOLUÇÕES ===== */
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:0 24px 120px;border-radius:18px;overflow:hidden}
+.sol-card{background:var(--card);padding:40px 32px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
+.sol-card:hover{background:#1c1c21}
+.sol-card .n{font-size:13px;color:var(--tx2);letter-spacing:1px}
+.sol-card h3{font-size:24px;font-weight:700;margin:14px 0 10px}
+.sol-card p{color:var(--tx2);font-size:14.5px;line-height:1.55}
+.sol-card .go{margin-top:20px;font-size:13px;color:var(--or);text-transform:uppercase;letter-spacing:.5px}
+@media(max-width:900px){.sol-grid{grid-template-columns:1fr;margin:0 16px 100px}}
+
+/* ===== PROJETOS ===== */
+.proj-row{display:flex;gap:0;overflow-x:auto;padding:0 24px 120px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.proj-row::-webkit-scrollbar{display:none}
+.proj-card{scroll-snap-align:start;flex:0 0 320px;margin-right:20px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.proj-card .ph{height:220px;background:linear-gradient(135deg,#1c1c21,#262629 60%,#2c1c12);display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.proj-card .info{padding:20px}
+.proj-card .info .tag{font-size:12px;color:var(--or);text-transform:uppercase;letter-spacing:.5px}
+.proj-card h4{margin-top:8px;font-size:18px;font-weight:700}
+.proj-card p{margin-top:6px;font-size:13.5px;color:var(--tx2)}
+
+/* ===== DIFERENCIAIS ===== */
+.dif{padding:0 24px 120px}
+.dif-list{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 60px;max-width:900px}
+.dif-item{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.dif-item .num{font-size:14px;color:var(--or);font-weight:700;min-width:30px}
+.dif-item h4{font-size:17px;font-weight:700;margin-bottom:6px}
+.dif-item p{font-size:14px;color:var(--tx2);line-height:1.5}
+@media(max-width:700px){.dif-list{grid-template-columns:1fr}}
+
+/* ===== CONTATO ===== */
+.contato{padding:100px 24px 60px;background:var(--bg2);border-top:1px solid var(--line)}
+.contato-box{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contato h2{font-size:clamp(28px,5vw,46px);font-weight:700;letter-spacing:-.5px;max-width:420px}
+.contato p.lead{color:var(--tx2);margin-top:16px;max-width:400px;line-height:1.6}
+.cinfo{margin-top:32px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.cinfo a{color:var(--tx)}
+.cinfo a:hover{color:var(--or)}
+form{display:flex;flex-direction:column;gap:14px}
+form input,form textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--tx);font-size:14px;font-family:var(--ff)}
+form textarea{min-height:110px;resize:vertical}
+form input:focus,form textarea:focus{outline:none;border-color:var(--or)}
+@media(max-width:860px){.contato-box{grid-template-columns:1fr;gap:36px}}
+
+footer{padding:30px 24px 110px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--tx2);background:var(--bg2)}
+footer .soc{display:flex;gap:18px}
+footer .soc a{color:var(--tx2)}
+footer .soc a:hover{color:var(--or)}
+@media(max-width:860px){footer{padding-bottom:140px}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <!-- desktop -->
+  <div class="logo">DOMÓ<b>TICA</b></div>
+  <nav class="desktop">
+    <div class="links">
+      <a href="#solucoes">Soluções</a>
+      <a href="#projetos">Projetos</a>
+    </div>
+    <a href="#contato" class="btn pri">Fale com a Domótica</a>
+  </nav>
+  <!-- mobile bar: menu | logo | busca -->
+  <div class="mbar">
+    <div class="mbar-side"><button class="ico" id="btnMenu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button></div>
+    <div class="logo" style="position:static;transform:none">DOMÓ<b>TICA</b></div>
+    <div class="mbar-side" style="justify-content:flex-end"><button class="ico" id="btnSearch" aria-label="Buscar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    </button></div>
+  </div>
+</header>
+
+<a href="#contato" class="btn pri fab-contato contato-fixo">Contato</a>
+
+<div class="mmenu" id="mmenu">
+  <button class="close" id="btnCloseMenu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <a href="#solucoes" class="mlink">Soluções</a>
+  <a href="#projetos" class="mlink">Projetos</a>
+  <a href="#contato" class="mlink">Contato</a>
+  <div class="foot">Águas Claras — DF · (61) 0000-0000</div>
+</div>
+
+<div class="msearch" id="msearch">
+  <button class="close" id="btnCloseSearch">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <input type="text" placeholder="Buscar soluções, projetos…" id="searchInput">
+</div>
+
+<section class="hero">
+  <div class="tag">Automação residencial e corporativa</div>
+  <h1>Sua casa, <br>no seu comando.</h1>
+  <p>Integramos iluminação, climatização, som, segurança e monitoramento num único sistema — pensado, instalado e acompanhado do início ao fim pela Domótica.</p>
+  <div class="cta">
+    <a href="#contato" class="btn pri">Agende uma visita técnica</a>
+    <a href="#solucoes" class="btn out">Conhecer soluções</a>
+  </div>
+</section>
+
+<div class="marquee"><div class="track">
+  <span>Automação Residencial</span>Iluminação Inteligente<span>•</span>Climatização<span>•</span>Segurança 24h<span>•</span>Som e Imagem<span>•</span>Portal do Cliente<span>•</span>
+  <span>Automação Residencial</span>Iluminação Inteligente<span>•</span>Climatização<span>•</span>Segurança 24h<span>•</span>Som e Imagem<span>•</span>Portal do Cliente<span>•</span>
+</div></div>
+
+<section id="solucoes">
+  <div class="shead">
+    <div class="k">Soluções</div>
+    <h2>Três formas de deixar sua casa no comando certo.</h2>
+    <p>Cada módulo resolve uma parte: a instalação, a tranquilidade e o suporte contínuo.</p>
+  </div>
+  <div class="sol-grid">
+    <div class="sol-card">
+      <div>
+        <div class="n">01</div>
+        <h3>Automação</h3>
+        <p>Luzes, cortinas, climatização, som e cenas programadas — tudo integrado e comandado pelo app, por voz ou num só toque de interruptor.</p>
+      </div>
+      <div class="go">Saiba mais →</div>
+    </div>
+    <div class="sol-card">
+      <div>
+        <div class="n">02</div>
+        <h3>Protect</h3>
+        <p>Monitoramento inteligente da sua casa 24 horas por dia, com alertas em tempo real e integração com câmeras e sensores.</p>
+      </div>
+      <div class="go">Saiba mais →</div>
+    </div>
+    <div class="sol-card">
+      <div>
+        <div class="n">03</div>
+        <h3>Connect</h3>
+        <p>Suporte e manutenção contínua: acompanhamos sua casa depois da instalação, com assistência sempre que precisar.</p>
+      </div>
+      <div class="go">Saiba mais →</div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="shead">
+    <div class="k">Projetos</div>
+    <h2>Instalações feitas sob medida.</h2>
+    <p>Cada projeto acompanha o cliente em tempo real, do primeiro ponto instalado à última cena programada.</p>
+  </div>
+  <div class="proj-row">
+    <div class="proj-card">
+      <div class="ph">Foto em breve</div>
+      <div class="info"><div class="tag">Comercial</div><h4>Consultório — Águas Claras</h4><p>Automação completa de recepção, atendimento e lavabo, com 28 pontos integrados.</p></div>
+    </div>
+    <div class="proj-card">
+      <div class="ph">Foto em breve</div>
+      <div class="info"><div class="tag">Residencial</div><h4>Casa piloto — Brasília</h4><p>Projeto piloto com iluminação, climatização e segurança integradas via app e voz.</p></div>
+    </div>
+    <div class="proj-card">
+      <div class="ph">Foto em breve</div>
+      <div class="info"><div class="tag">Residencial</div><h4>Novo projeto</h4><p>Em andamento — acompanhe aqui em breve.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dif">
+  <div class="shead" style="padding-top:0">
+    <div class="k">Por que a Domótica</div>
+    <h2>Tecnologia de verdade, acompanhamento de perto.</h2>
+  </div>
+  <div class="dif-list">
+    <div class="dif-item"><div class="num">01</div><div><h4>Acompanhamento em tempo real</h4><p>Portal do cliente mostra o andamento da instalação, aparelho por aparelho.</p></div></div>
+    <div class="dif-item"><div class="num">02</div><div><h4>Integração real</h4><p>Tuya, Home Assistant e os principais protocolos do mercado, sem depender de um único fornecedor.</p></div></div>
+    <div class="dif-item"><div class="num">03</div><div><h4>Suporte contínuo</h4><p>Depois da instalação, continuamos por perto com o Connect.</p></div></div>
+    <div class="dif-item"><div class="num">04</div><div><h4>Projeto sob medida</h4><p>Cada ambiente é desenhado em planta 3D antes da primeira furação.</p></div></div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap contato-box">
+    <div>
+      <h2>Vamos transformar sua casa?</h2>
+      <p class="lead">Conte um pouco do seu projeto — respondemos com os próximos passos e uma visita técnica.</p>
+      <div class="cinfo">
+        <a href="tel:+556100000000">(61) 0000-0000</a>
+        <a href="mailto:contato@domoticaautomacao.com.br">contato@domoticaautomacao.com.br</a>
+        <span>Águas Claras — Brasília, DF</span>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault();alert('Obrigado! Em breve entraremos em contato.');this.reset();">
+      <input type="text" placeholder="Nome" required>
+      <input type="tel" placeholder="WhatsApp" required>
+      <input type="text" placeholder="Bairro / Cidade">
+      <textarea placeholder="Conte um pouco do seu projeto"></textarea>
+      <button class="btn pri" type="submit" style="margin-top:4px">Enviar</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="yr"></span> Domótica Automação. Todos os direitos reservados.</div>
+  <div class="soc">
+    <a href="#" aria-label="Instagram">Instagram</a>
+    <a href="#" aria-label="WhatsApp">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const hd = document.getElementById('hd');
+addEventListener('scroll',()=>{ hd.classList.toggle('scrolled', scrollY>10); });
+
+const mmenu=document.getElementById('mmenu');
+const msearch=document.getElementById('msearch');
+document.getElementById('btnMenu').onclick=()=>{msearch.classList.remove('open');mmenu.classList.add('open');};
+document.getElementById('btnCloseMenu').onclick=()=>mmenu.classList.remove('open');
+mmenu.querySelectorAll('a').forEach(a=>a.onclick=()=>mmenu.classList.remove('open'));
+
+document.getElementById('btnSearch').onclick=()=>{mmenu.classList.remove('open');msearch.classList.add('open');document.getElementById('searchInput').focus();};
+document.getElementById('btnCloseSearch').onclick=()=>msearch.classList.remove('open');
+</script>
+</body>
+</html>
